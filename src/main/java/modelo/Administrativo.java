@@ -17,8 +17,8 @@ public class Administrativo extends Empleado {
     
     String permisosFactura;
     
-    public Administrativo(int id, String nombre, String apellido, String correo, String usuario, String contraseña, String telefono, String direccion, String fecha_nac, String permisosFactura) {
-        super(id, nombre, apellido, correo, usuario, contraseña, telefono, direccion, fecha_nac);
+    public Administrativo(int id, String nombre, String apellido, String correo, String usuario, String contrasena, String telefono, String direccion, String fecha_nac, String permisosFactura) {
+        super(id, nombre, apellido, correo, usuario, contrasena, telefono, direccion, fecha_nac);
         
         this.permisosFactura = permisosFactura;
     }

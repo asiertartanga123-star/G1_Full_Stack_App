@@ -17,8 +17,8 @@ public class Administrador extends Empleado{
     
     String af2;
     
-    public Administrador(int id, String nombre, String apellido, String correo, String usuario, String contraseña, String telefono, String direccion, String fecha_nac, String af2) {
-        super(id, nombre, apellido, correo, usuario, contraseña, telefono, direccion, fecha_nac);
+    public Administrador(int id, String nombre, String apellido, String correo, String usuario, String contrasena, String telefono, String direccion, String fecha_nac, String af2) {
+        super(id, nombre, apellido, correo, usuario, contrasena, telefono, direccion, fecha_nac);
         
         this.af2 = af2;
     }

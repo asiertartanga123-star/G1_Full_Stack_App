@@ -28,18 +28,18 @@ public abstract class Empleado {
     String apellido;
     String correo;
     String usuario;
-    String contraseña;
+    String contrasena;
     String telefono;
     String direccion;
     String fecha_nac;
 
-    public Empleado(int id, String nombre, String apellido, String correo, String usuario, String contraseña, String telefono, String direccion, String fecha_nac) {
+    public Empleado(int id, String nombre, String apellido, String correo, String usuario, String contrasena, String telefono, String direccion, String fecha_nac) {
         this.id = id;
         this.nombre = nombre;
         this.apellido = apellido;
         this.correo = correo;
         this.usuario = usuario;
-        this.contraseña = contraseña;
+        this.contrasena = contrasena;
         this.telefono = telefono;
         this.direccion = direccion;
         this.fecha_nac = fecha_nac;
@@ -90,12 +90,12 @@ public abstract class Empleado {
         this.usuario = usuario;
     }
 
-    public String getContraseña() {
-        return contraseña;
+    public String getcontrasena() {
+        return contrasena;
     }
 
-    public void setContraseña(String contraseña) {
-        this.contraseña = contraseña;
+    public void setcontrasena(String contrasena) {
+        this.contrasena = contrasena;
     }
 
     public String getTelefono() {
@@ -124,7 +124,7 @@ public abstract class Empleado {
 
     @Override
     public String toString() {
-        return "Empleado{" + "id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", correo=" + correo + ", usuario=" + usuario + ", contrase\u00f1a=" + contraseña + ", telefono=" + telefono + ", direccion=" + direccion + ", fecha_nac=" + fecha_nac + '}';
+        return "Empleado{" + "id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", correo=" + correo + ", usuario=" + usuario + ", contrasena=" + contrasena + ", telefono=" + telefono + ", direccion=" + direccion + ", fecha_nac=" + fecha_nac + '}';
     }
     
     
