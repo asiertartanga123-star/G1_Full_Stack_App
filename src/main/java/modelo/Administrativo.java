@@ -1,0 +1,40 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package modelo;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+/**
+ *
+ * @author Eneko.Plaza
+ */
+@Entity
+@Table(name="administrativo")
+public class Administrativo extends Empleado {
+    
+    String permisosFactura;
+    
+    public Administrativo(int id, String nombre, String apellido, String correo, String usuario, String contraseña, String telefono, String direccion, String fecha_nac, String permisosFactura) {
+        super(id, nombre, apellido, correo, usuario, contraseña, telefono, direccion, fecha_nac);
+        
+        this.permisosFactura = permisosFactura;
+    }
+
+    public String getPermisosFactura() {
+        return permisosFactura;
+    }
+
+    public void setPermisosFactura(String permisosFactura) {
+        this.permisosFactura = permisosFactura;
+    }
+
+    @Override
+    public String toString() {
+        return "Administrativo{" + "permisosFactura=" + permisosFactura + '}';
+    }
+    
+    
+}
