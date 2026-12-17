@@ -1,0 +1,31 @@
+<odoo>
+    <record id="view_tolotolopet_incidencia_form_seguimiento" model="ir.ui.view">
+        <field name="name">tolotolopet.incidencia.form.seguimiento</field>
+        <field name="model">tolotolopet.incidencia</field>
+        <field name="inherit_id" ref="view_tolotolovet_incidencia_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='asignado_a_id']" position="after">
+                <field name="etiqueta_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+            </xpath>
+            <xpath expr="//field[@name='fecha_resolucion']" position="after">
+                <field name="fecha_cierre"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Actuaciones" name="page_actuaciones">
+                    <field name="actuacion_ids">
+                        <list editable="bottom">
+                            <field name="fecha"/>
+                            <field name="name"/>
+                            <field name="descripcion" optional="show"/>
+                            <field name="tecnico_id" widget="many2one_avatar_user"/>
+                            <field name="duracion_horas" widget="float_time" sum="Total actuaciones"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <chatter/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

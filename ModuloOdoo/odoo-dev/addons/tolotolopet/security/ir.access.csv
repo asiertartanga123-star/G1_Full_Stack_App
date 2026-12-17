@@ -1,3 +1,8 @@
-id,name,model_id,group_id/id,operation,domain
-access_tolotolopet_incidencia_user,tolotolopet.incidencia.user,tolotolopet.incidencia,base.group_user,crud,
-access_tolotolopet_incidencia_system,tolotolopet.incidencia.system,tolotolopet.incidencia,base.group_system,crud,
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tolotolopet_incidencia_user,access.tolotolopet.incidencia.user,model_tolotolopet_incidencia,base.group_user,1,1,1,0
+access_tolotolopet_incidencia_manager,access.tolotolopet.incidencia.manager,model_tolotolopet_incidencia,base.group_system,1,1,1,1
+access_tolotolopet_etiqueta_user,access.tolotolopet.etiqueta.user,model_tolotolopet_etiqueta,base.group_user,1,1,1,0
+access_tolotolopet_etiqueta_manager,access.tolotolopet.etiqueta.manager,model_tolotolopet_etiqueta,base.group_system,1,1,1,1
+access_tolotolopet_actuacion_user,access.tolotolopet.actuacion.user,model_tolotolopet_actuacion,base.group_user,1,1,1,0
+access_tolotolopet_actuacion_manager,access.tolotolopet.actuacion.manager,model_tolotolopet_actuacion,base.group_system,1,1,1,1
+access_tolotolopet_resumen_wizard_manager,access.tolotolopet.resumen.wizard.manager,model_tolotolopet_resumen_wizard,base.group_system,1,1,1,1

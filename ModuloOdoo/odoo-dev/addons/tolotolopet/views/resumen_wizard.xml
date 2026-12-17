@@ -1,0 +1,121 @@
+<odoo>
+    <record id="view_tolotolopet_resumen_wizard_form" model="ir.ui.view">
+        <field name="name">tolotolopet.resumen.wizard.form</field>
+        <field name="model">tolotolopet.resumen.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Resumen de incidencias por fechas">
+                <group>
+                    <field name="fecha_desde"/>
+                    <field name="fecha_hasta"/>
+                </group>
+                <footer>
+                    <button name="action_imprimir_resumen" string="Generar PDF" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tolotolopet_resumen_wizard" model="ir.actions.act_window">
+        <field name="name">Resumen por fechas</field>
+        <field name="res_model">tolotolopet.resumen.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_tolotolopet_resumen_wizard"
+        name="Resumen por fechas"
+        parent="menu_tolotolopet_root"
+        action="action_tolotolopet_resumen_wizard"
+        groups="base.group_system"
+        sequence="90"
+    />
+
+    <record id="action_report_tolotolopet_resumen" model="ir.actions.report">
+        <field name="name">Resumen de incidencias por fechas</field>
+        <field name="model">tolotolopet.resumen.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tolotolopet.report_resumen_document</field>
+        <field name="report_file">tolotolopet.report_resumen_document</field>
+    </record>
+
+    <template id="report_resumen_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="w">
+                <t t-set="data" t-value="w._get_datos_resumen()"/>
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Resumen de Incidencias TolotoloPet</h2>
+                        <p>
+                            <strong>Rango:</strong>
+                            <span t-field="w.fecha_desde"/> a <span t-field="w.fecha_hasta"/>
+                        </p>
+                        <table class="table table-sm table-bordered mb-4">
+                            <tbody>
+                                <tr>
+                                    <th>Total incidencias</th>
+                                    <td><t t-esc="data['total_incidencias']"/></td>
+                                    <th>Total actuaciones</th>
+                                    <td><t t-esc="data['total_actuaciones']"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Nuevas / En progreso / Bloqueadas</th>
+                                    <td>
+                                        <t t-esc="data['estados']['nueva']"/> /
+                                        <t t-esc="data['estados']['en_progreso']"/> /
+                                        <t t-esc="data['estados']['bloqueada']"/>
+                                    </td>
+                                    <th>Resueltas / Canceladas</th>
+                                    <td>
+                                        <t t-esc="data['estados']['resuelta']"/> /
+                                        <t t-esc="data['estados']['cancelada']"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Tiempo total en actuaciones</th>
+                                    <td><t t-esc="'%.2f' % data['tiempo_total']"/> h</td>
+                                    <th>Media por actuación</th>
+                                    <td><t t-esc="'%.2f' % data['media_por_actuacion']"/> h</td>
+                                </tr>
+                                <tr>
+                                    <th>Incidencias cerradas</th>
+                                    <td><t t-esc="data['num_cerradas']"/></td>
+                                    <th>Media apertura a cierre</th>
+                                    <td><t t-esc="'%.2f' % data['media_apertura_cierre']"/> h</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Detalle de incidencias</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Estado</th>
+                                    <th>Apertura</th>
+                                    <th>Cierre</th>
+                                    <th class="text-end">Horas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="data['incidencias']" t-as="inc">
+                                    <tr>
+                                        <td><span t-field="inc.name"/></td>
+                                        <td><span t-field="inc.state"/></td>
+                                        <td><span t-field="inc.fecha_reporte"/></td>
+                                        <td><span t-field="inc.fecha_cierre"/></td>
+                                        <td class="text-end"><t t-esc="'%.2f' % inc.horas_dedicadas"/> h</td>
+                                    </tr>
+                                </t>
+                                <tr t-if="not data['incidencias']">
+                                    <td colspan="5" class="text-center text-muted">Sin datos en el rango seleccionado</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

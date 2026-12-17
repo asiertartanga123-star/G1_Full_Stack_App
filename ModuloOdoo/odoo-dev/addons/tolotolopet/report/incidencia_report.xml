@@ -1,0 +1,68 @@
+<odoo>
+    <record id="action_report_tolotolopet_incidencia" model="ir.actions.report">
+        <field name="name">Ficha de incidencia</field>
+        <field name="model">tolotolopet.incidencia</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tolotolopet.report_incidencia_document</field>
+        <field name="report_file">tolotolopet.report_incidencia_document</field>
+        <field name="binding_model_id" ref="model_tolotolopet_incidencia"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_incidencia_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Incidencia: <span t-field="o.name"/></h2>
+                        <p>
+                            <strong>Código:</strong> <span t-field="o.codigo_app"/> |
+                            <strong>Estado:</strong> <span t-field="o.state"/> |
+                            <strong>Prioridad:</strong> <span t-field="o.prioridad"/>
+                        </p>
+                        <p>
+                            <strong>Fecha de reporte:</strong> <span t-field="o.fecha_reporte"/>
+                            <t t-if="o.fecha_cierre">
+                                | <strong>Fecha de cierre:</strong> <span t-field="o.fecha_cierre"/>
+                            </t>
+                        </p>
+                        <div t-if="o.descripcion" class="mt-3">
+                            <h4>Descripción</h4>
+                            <p t-field="o.descripcion"/>
+                        </div>
+                        <h4 class="mt-4">Historial de actuaciones</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Actuación</th>
+                                    <th>Técnico</th>
+                                    <th class="text-end">Duración (h)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.actuacion_ids" t-as="act">
+                                    <tr>
+                                        <td><span t-field="act.fecha"/></td>
+                                        <td><span t-field="act.name"/></td>
+                                        <td><span t-field="act.tecnico_id"/></td>
+                                        <td class="text-end"><t t-esc="'%.2f' % act.duracion_horas"/> h</td>
+                                    </tr>
+                                </t>
+                                <tr t-if="not o.actuacion_ids">
+                                    <td colspan="4" class="text-center text-muted">Sin actuaciones registradas</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-end"><strong>Tiempo total</strong></td>
+                                    <td class="text-end"><strong><t t-esc="'%.2f' % o.horas_dedicadas"/> h</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
