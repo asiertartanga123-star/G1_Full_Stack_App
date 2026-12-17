@@ -5,11 +5,14 @@
     "description": "Módulo de gestión de incidencias para la aplicación veterinaria TolotoloPet.",
     "category": "Services/Helpdesk",
     "author": "Inés - DAM",
+    "license": "LGPL-3",
     "depends": ["base"],
     "data": [
-        "security/ir.access.csv",
+        "security/ir.model.access.csv",
         "views/incidencia_views.xml",
     ],
+    "demo": [],
     "installable": True,
+    "auto_install": False,
     "application": True,
 }

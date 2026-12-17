@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class TolotolopetIncidencia(models.Model):
@@ -88,27 +89,58 @@ class TolotolopetIncidencia(models.Model):
     )
     asignado_a_id = fields.Many2one("res.users", string="Técnico asignado")
 
+    @api.constrains("horas_dedicadas", "fecha_reporte", "fecha_resolucion")
+    def _check_valores_incidencia(self):
+        for rec in self:
+            if rec.horas_dedicadas < 0:
+                raise ValidationError("El tiempo dedicado no puede ser negativo.")
+            if rec.fecha_reporte and rec.fecha_resolucion and rec.fecha_resolucion < rec.fecha_reporte:
+                raise ValidationError(
+                    "La fecha de resolución no puede ser anterior a la fecha de reporte."
+                )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("codigo_app"):
+                vals["codigo_app"] = vals["codigo_app"].strip().upper()
+            if vals.get("state") == "resuelta" and not vals.get("fecha_resolucion"):
+                vals["fecha_resolucion"] = fields.Datetime.now()
+        return super().create(vals_list)
+
+    def write(self, vals):
+        vals = dict(vals)
+        if vals.get("codigo_app"):
+            vals["codigo_app"] = vals["codigo_app"].strip().upper()
+        if vals.get("state") in ("resuelta", "cancelada") and not self.env.context.get("saltar_cierre_crono"):
+            self._acumular_tramo_crono()
+        if vals.get("state") == "resuelta" and not vals.get("fecha_resolucion"):
+            vals["fecha_resolucion"] = fields.Datetime.now()
+        elif vals.get("state") in ("nueva", "en_progreso", "bloqueada") and "fecha_resolucion" not in vals:
+            vals["fecha_resolucion"] = False
+        return super().write(vals)
+
     @api.depends("state", "prioridad")
     def _compute_color(self):
         """Asigna un color de tarjeta Kanban automático según estado y prioridad."""
         for rec in self:
             if rec.state == "resuelta":
-                rec.color = 10  # Verde
+                rec.color = 10
             elif rec.state == "cancelada":
-                rec.color = 0   # Gris/Blanco
+                rec.color = 0
             elif rec.state == "bloqueada" or rec.prioridad == "3":
-                rec.color = 1   # Rojo
+                rec.color = 1
             elif rec.prioridad == "2":
-                rec.color = 2   # Naranja
+                rec.color = 2
             elif rec.state == "en_progreso":
-                rec.color = 4   # Azul claro
+                rec.color = 4
             else:
-                rec.color = 3   # Amarillo
+                rec.color = 3
 
     @api.depends("fecha_reporte", "fecha_resolucion")
     def _compute_tiempo_resolucion(self):
         for rec in self:
-            if rec.fecha_reporte and rec.fecha_resolucion:
+            if rec.fecha_reporte and rec.fecha_resolucion and rec.fecha_resolucion >= rec.fecha_reporte:
                 delta = rec.fecha_resolucion - rec.fecha_reporte
                 rec.tiempo_resolucion_horas = round(delta.total_seconds() / 3600.0, 2)
             else:
@@ -120,7 +152,7 @@ class TolotolopetIncidencia(models.Model):
         for rec in self:
             if rec.cronometro_activo and rec.ultimo_inicio_crono:
                 delta = now - rec.ultimo_inicio_crono
-                horas = round(delta.total_seconds() / 3600.0, 4)
+                horas = delta.total_seconds() / 3600.0
                 if horas > 0:
                     rec.horas_dedicadas = round(rec.horas_dedicadas + horas, 2)
             rec.cronometro_activo = False
@@ -145,23 +177,20 @@ class TolotolopetIncidencia(models.Model):
 
     def action_bloquear(self):
         for record in self:
-            record._acumular_tramo_crono()
+            record.with_context(saltar_cierre_crono=True)._acumular_tramo_crono()
             record.state = "bloqueada"
 
     def action_resolver(self):
         now = fields.Datetime.now()
         for record in self:
-            record._acumular_tramo_crono()
-            record.state = "resuelta"
-            if not record.fecha_resolucion:
-                record.fecha_resolucion = now
+            record.with_context(saltar_cierre_crono=True)._acumular_tramo_crono()
+            record.write({"state": "resuelta", "fecha_resolucion": record.fecha_resolucion or now})
 
     def action_reabrir(self):
         for record in self:
-            record.state = "nueva"
-            record.fecha_resolucion = False
+            record.write({"state": "nueva", "fecha_resolucion": False})
 
     def action_cancelar(self):
         for record in self:
-            record._acumular_tramo_crono()
+            record.with_context(saltar_cierre_crono=True)._acumular_tramo_crono()
             record.state = "cancelada"
