@@ -1,0 +1,37 @@
+# Odoo + PostgreSQL
+# Solo hay que editar los ficheros de la carpeta ./addons
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    image: odoo:20.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8099:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+    # Modo desarrollador: las vistas XML se releen del disco sin reiniciar.
+    command: ["odoo", "--dev=xml,qweb,access"]
+
+volumes:
+  db-data:
+  odoo-data:
