@@ -17,7 +17,7 @@
                 <field name="es_critica" widget="boolean_toggle" optional="show"/>
                 <field name="asignado_a_id" widget="many2one_avatar_user"/>
                 <field name="horas_dedicadas" widget="float_time" sum="Total dedicado" optional="show"/>
-                <field name="fecha_reporte" widget="remaining_days" optional="hide"/>
+                <field name="fecha_reporte" optional="hide"/>
                 <field name="state" widget="badge"
                        decoration-warning="state == 'nueva'"
                        decoration-info="state == 'en_progreso'"
@@ -195,6 +195,21 @@
                 <field name="codigo_app"/>
                 <field name="clinica_nombre"/>
                 <field name="asignado_a_id"/>
+                <filter string="Abiertas" name="filter_abiertas"
+                        domain="[('state', 'in', ('nueva', 'en_progreso', 'bloqueada'))]"/>
+                <filter string="Críticas" name="filter_criticas"
+                        domain="[('es_critica', '=', True)]"/>
+                <filter string="Resueltas" name="filter_resueltas"
+                        domain="[('state', '=', 'resuelta')]"/>
+                <separator/>
+                <filter string="Asignadas a mí" name="filter_mias"
+                        domain="[('asignado_a_id', '=', uid)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Estado" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Categoría" name="group_by_tipo" context="{'group_by': 'tipo'}"/>
+                    <filter string="Prioridad" name="group_by_prioridad" context="{'group_by': 'prioridad'}"/>
+                    <filter string="Técnico asignado" name="group_by_asignado" context="{'group_by': 'asignado_a_id'}"/>
+                </group>
             </search>
         </field>
     </record>
