@@ -4,10 +4,11 @@ from odoo.exceptions import ValidationError
 
 class TolotolopetIncidencia(models.Model):
     _name = "tolotolopet.incidencia"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = "Incidencia de la aplicación TolotoloPet"
     _order = "prioridad desc, id desc"
 
-    name = fields.Char(string="Título de la incidencia", required=True)
+    name = fields.Char(string="Título de la incidencia", required=True, tracking=True)
     codigo_app = fields.Char(
         string="Código / Pantalla App",
         help="Ej: ERR-404, Pantalla Citas, Login...",
@@ -38,6 +39,7 @@ class TolotolopetIncidencia(models.Model):
         string="Prioridad",
         default="1",
         required=True,
+        tracking=True,
     )
 
     state = fields.Selection(
@@ -51,6 +53,7 @@ class TolotolopetIncidencia(models.Model):
         string="Estado",
         default="nueva",
         required=True,
+        tracking=True,
     )
 
     color = fields.Integer(string="Color Kanban", compute="_compute_color", store=True)
@@ -90,7 +93,7 @@ class TolotolopetIncidencia(models.Model):
         string="Reportado por",
         default=lambda self: self.env.user,
     )
-    asignado_a_id = fields.Many2one("res.users", string="Técnico asignado")
+    asignado_a_id = fields.Many2one("res.users", string="Técnico asignado", tracking=True)
 
     etiqueta_ids = fields.Many2many(
         comodel_name="tolotolopet.etiqueta",
@@ -125,15 +128,17 @@ class TolotolopetIncidencia(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         now = fields.Datetime.now()
+        prepared_vals_list = []
         for vals in vals_list:
-            vals = dict(vals)
-            if vals.get("codigo_app"):
-                vals["codigo_app"] = vals["codigo_app"].strip().upper()
-            if vals.get("state") == "resuelta" and not vals.get("fecha_resolucion"):
-                vals["fecha_resolucion"] = now
-            if vals.get("state") in ("resuelta", "cancelada") and not vals.get("fecha_cierre"):
-                vals["fecha_cierre"] = now
-        return super().create(vals_list)
+            item = dict(vals)
+            if item.get("codigo_app"):
+                item["codigo_app"] = item["codigo_app"].strip().upper()
+            if item.get("state") == "resuelta" and not item.get("fecha_resolucion"):
+                item["fecha_resolucion"] = now
+            if item.get("state") in ("resuelta", "cancelada") and not item.get("fecha_cierre"):
+                item["fecha_cierre"] = now
+            prepared_vals_list.append(item)
+        return super().create(prepared_vals_list)
 
     def write(self, vals):
         vals = dict(vals)

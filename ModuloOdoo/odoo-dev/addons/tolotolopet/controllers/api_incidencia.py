@@ -9,7 +9,7 @@ class TolotolopetIncidenciaController(http.Controller):
     @http.route(
         "/tolotolopet/api/incidencia",
         type="http",
-        auth="none",
+        auth="user",
         methods=["POST"],
         csrf=False,
     )
@@ -23,20 +23,7 @@ class TolotolopetIncidenciaController(http.Controller):
                 status=400,
             )
 
-        # Token sencillo de cabecera para evitar llamadas anónimas sin clave
-        api_token = request.httprequest.headers.get("X-TolotoloPet-Token")
-        expected_token = (
-            request.env["ir.config_parameter"]
-            .sudo()
-            .get_param("tolotolopet.api_token", default="tolotolo_dev_token")
-        )
-        if api_token != expected_token:
-            return request.make_json_response(
-                {"ok": False, "error": "No autorizado"},
-                status=401,
-            )
-
-        origen = payload.get("origen", "ticket_cliente")  # "fallo_app" | "ticket_cliente"
+        origen = payload.get("origen", "ticket_cliente")
         titulo = (payload.get("titulo") or "").strip()
         if not titulo:
             titulo = (
@@ -74,7 +61,7 @@ class TolotolopetIncidenciaController(http.Controller):
             "fecha_reporte": fields.Datetime.now(),
         }
 
-        incidencia = request.env["tolotolopet.incidencia"].sudo().create(vals)
+        incidencia = request.env["tolotolopet.incidencia"].create(vals)
 
         return request.make_json_response(
             {

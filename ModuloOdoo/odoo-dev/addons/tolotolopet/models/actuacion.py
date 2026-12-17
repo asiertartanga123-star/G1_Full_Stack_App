@@ -2,8 +2,8 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
-class TolotolovetEtiqueta(models.Model):
-    _name = "tolotolovet.etiqueta"
+class TolotolopetEtiqueta(models.Model):
+    _name = "tolotolopet.etiqueta"
     _description = "Etiqueta de Incidencia TolotoloPet"
     _order = "name"
 
@@ -16,13 +16,13 @@ class TolotolovetEtiqueta(models.Model):
     )
 
 
-class TolotolovetActuacion(models.Model):
-    _name = "tolotolovet.actuacion"
+class TolotolopetActuacion(models.Model):
+    _name = "tolotolopet.actuacion"
     _description = "Actuación de Incidencia TolotoloPet"
     _order = "fecha desc, id desc"
 
     incidencia_id = fields.Many2one(
-        comodel_name="tolotolovet.incidencia",
+        comodel_name="tolotolopet.incidencia",
         string="Incidencia",
         required=True,
         ondelete="cascade",
