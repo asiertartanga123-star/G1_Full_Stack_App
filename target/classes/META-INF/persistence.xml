@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<<<<<<< HEAD
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.2">
     <persistence-unit name="proyectPU">
         <properties>
@@ -7,6 +8,23 @@
             <property name="jakarta.persistence.jdbc.user" value="root"/>
             <property name="jakarta.persistence.jdbc.password" value="root123"/>
             <property name="hibernate.hbm2ddl.auto" value="create"/>
+=======
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+    <persistence-unit name="proyectPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>modelo.Administrador</class>
+        <class>modelo.Administrativo</class>
+        <class>modelo.Veterinario</class>
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/TOLOTOLOPET?serverTimezone=UTC"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+>>>>>>> c607caaee92eca625c0949529ce3c02219c69dc7
             <property name="hibernate.show_sql" value="true"/>
         </properties>
     </persistence-unit>

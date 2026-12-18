@@ -23,6 +23,9 @@ public class Administrador extends Empleado{
         this.af2 = af2;
     }
 
+    public Administrador() {
+    }
+    
     public String getAf2() {
         return af2;
     }

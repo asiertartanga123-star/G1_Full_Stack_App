@@ -23,6 +23,10 @@ public class Veterinario extends Empleado {
         this.especialidad = especialidad;
     }
 
+    public Veterinario() {
+    }
+    
+
     public String getEspecialidad() {
         return especialidad;
     }
