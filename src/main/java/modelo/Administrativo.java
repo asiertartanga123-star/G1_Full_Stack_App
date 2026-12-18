@@ -15,6 +15,7 @@ import jakarta.persistence.Table;
 @Table(name="administrativo")
 public class Administrativo extends Empleado {
     
+    
     String permisosFactura;
     
     public Administrativo(int id, String nombre, String apellido, String correo, String usuario, String contrasena, String telefono, String direccion, String fecha_nac, String permisosFactura) {

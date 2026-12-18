@@ -10,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
+import jakarta.persistence.MappedSuperclass;
 import jakarta.persistence.Table;
 
 /**
@@ -17,9 +18,7 @@ import jakarta.persistence.Table;
  * @author Eneko.Plaza
  */
 
-@Entity
-@Table(name="Empleado")
-@Inheritance(strategy = InheritanceType.JOINED)
+@MappedSuperclass
 public abstract class Empleado {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY) 
