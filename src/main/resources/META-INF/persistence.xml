@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?><persistence xmlns="https://jakarta.ee/xml/ns/persistence"version="3.2">
     <persistence-unit name="proyectPU">
-        <class>model.Administrador</class>
-        <class>model.Administativo</class>
-        <class>model.Veterinario</class>
+        <class>modelo.Administrador</class>
+        <class>modelo.Administativo</class>
+        <class>modelo.Veterinario</class>
         <properties>
             <property name="jakarta.persistence.jdbc.driver"value="com.mysql.cj.jdbc.Driver"/>
             <property name="jakarta.persistence.jdbc.url"value="jdbc:mysql://localhost:3306/TOLOTOLOPET"/>
