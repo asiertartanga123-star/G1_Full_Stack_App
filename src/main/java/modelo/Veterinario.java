@@ -17,9 +17,9 @@ public class Veterinario extends Empleado {
 
     String especialidad;
     
+
     public Veterinario(int id, String nombre, String apellido, String correo, String usuario, String contrasena, String telefono, String direccion, String fecha_nac, String especialidad) {
         super(id, nombre, apellido, correo, usuario, contrasena, telefono, direccion, fecha_nac);
-        
         this.especialidad = especialidad;
     }
 

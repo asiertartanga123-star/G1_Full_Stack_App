@@ -1,0 +1,56 @@
+.fondo {
+    -fx-background-color: #FBF6EA;
+}
+
+.label {
+    -fx-text-fill: #1C2B33;
+    -fx-font-size: 15px;
+}
+
+.text-field, .password-field {
+    -fx-background-color: white;
+    -fx-border-color: #B9C2C6;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+    -fx-font-size: 15px;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #1B7573;
+}
+
+.error {
+    -fx-text-fill: #B3261E;
+    -fx-font-size: 14px;
+}
+
+.boton-principal {
+    -fx-background-color: #1B7573;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 14;
+    -fx-cursor: hand;
+}
+
+.boton-principal:hover {
+    -fx-background-color: #155E5C;
+}
+
+.boton-secundario {
+    -fx-background-color: white;
+    -fx-text-fill: #1B7573;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-border-color: #1B7573;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 14;
+    -fx-cursor: hand;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #E8F3F2;
+}

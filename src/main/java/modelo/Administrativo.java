@@ -24,6 +24,7 @@ public class Administrativo extends Empleado {
         this.permisosFactura = permisosFactura;
     }
 
+
     public String getPermisosFactura() {
         return permisosFactura;
     }
