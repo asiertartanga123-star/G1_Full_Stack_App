@@ -1,6 +1,7 @@
 package com.mycompany.tolotolopet;
 
 import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
 import java.io.IOException;
 import java.net.URL;
 import javafx.application.Application;
@@ -19,6 +20,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("proyectPU");
         URL vista = App.class.getResource("/vistas/login.fxml");
         if (vista == null) {
             throw new IOException("No se encuentra /vistas/login.fxml");

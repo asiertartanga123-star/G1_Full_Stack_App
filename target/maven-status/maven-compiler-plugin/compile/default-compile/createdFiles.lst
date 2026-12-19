@@ -1,7 +1,10 @@
 controladores\LoginController.class
+modelo\Servicio.class
 modelo\AuthService.class
+modelo\Cita.class
 modelo\AuthException$Motivo.class
 modelo\Administrativo.class
+modelo\Dueño.class
 modelo\Empleado.class
 controladores\LoginController$1.class
 com\mycompany\tolotolopet\Launcher.class
@@ -10,4 +13,6 @@ modelo\Administrador.class
 module-info.class
 controladores\LoginController$2.class
 modelo\AuthException.class
+modelo\Mascota.class
+modelo\Producto.class
 modelo\Veterinario.class

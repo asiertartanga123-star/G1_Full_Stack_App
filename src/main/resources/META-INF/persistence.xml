@@ -8,13 +8,18 @@
         <class>modelo.Administrador</class>
         <class>modelo.Administrativo</class>
         <class>modelo.Veterinario</class>
+        <class>modelo.Dueño</class>
+        <class>modelo.Mascota</class>
+        <class>modelo.Cita</class>
+        <class>modelo.Producto</class>
+        <class>modelo.Servicio</class>
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
             <property name="jakarta.persistence.jdbc.url"
-                      value="jdbc:mysql://localhost:3306/TOLOTOLOPET?createDatabaseIfNotExist=true&amp;serverTimezone=UTC"/> 
+                      value="jdbc:mysql://localhost:3306/tolotolopet?createDatabaseIfNotExist=true&amp;serverTimezone=UTC"/>
             <property name="jakarta.persistence.jdbc.user" value="root"/>
-            <property name="jakarta.persistence.jdbc.password" value="abcd*1234"/>
-            <property name="hibernate.hbm2ddl.auto" value="create"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
             <property name="hibernate.show_sql" value="true"/>
         </properties>
     </persistence-unit>
