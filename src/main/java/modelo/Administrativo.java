@@ -12,11 +12,11 @@ import jakarta.persistence.Table;
  * @author Eneko.Plaza
  */
 @Entity
-@Table(name="administrativo")
+@Table(name="recepcionista")
 public class Administrativo extends Empleado {
     
     
-    String permisosFactura;
+    private String permisosFactura;
     
     public Administrativo(int id, String nombre, String apellido, String correo, String usuario, String contrasena, String telefono, String direccion, String fecha_nac, String permisosFactura) {
         super(id, nombre, apellido, correo, usuario, contrasena, telefono, direccion, fecha_nac);
@@ -24,6 +24,10 @@ public class Administrativo extends Empleado {
         this.permisosFactura = permisosFactura;
     }
 
+    public Administrativo() {
+    }
+
+    
 
     public String getPermisosFactura() {
         return permisosFactura;

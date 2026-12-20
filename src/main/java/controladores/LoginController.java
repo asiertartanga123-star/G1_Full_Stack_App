@@ -27,9 +27,9 @@ import javafx.stage.Stage;
 /**
  * Controlador de la ventana de inicio de sesión (CU01).
  * <p>
- * Flujo: usuario y contraseña; si el empleado es administrador se pide
- * además el código 2FA antes de abrir su menú. El tipo de usuario se deduce
- * de la clase de la entidad devuelta por el servicio.
+ * Flujo: usuario y contraseña; si el empleado es administrador se pide además
+ * el código 2FA antes de abrir su menú. El tipo de usuario se deduce de la
+ * clase de la entidad devuelta por el servicio.
  * <p>
  * Pendiente: inicio de sesión del dueño cuando exista su entidad.
  */
@@ -37,17 +37,27 @@ public class LoginController {
 
     private static final String PATRON_CODIGO_2FA = "\\d{6}";
 
-    @FXML private TextField txtUsuario;
-    @FXML private PasswordField txtContrasena;
-    @FXML private VBox boxDosFa;
-    @FXML private TextField txtCodigo2fa;
-    @FXML private Label lblError;
-    @FXML private Button btnEntrar;
-    @FXML private Button btnRegistro;
+    @FXML
+    private TextField txtUsuario;
+    @FXML
+    private PasswordField txtContrasena;
+    @FXML
+    private VBox boxDosFa;
+    @FXML
+    private TextField txtCodigo2fa;
+    @FXML
+    private Label lblError;
+    @FXML
+    private Button btnEntrar;
+    @FXML
+    private Button btnRegistro;
 
     private final AuthService authService = new AuthService();
 
-    /** Administrador pendiente de confirmar con 2FA; {@code null} si no se está en ese paso. */
+    /**
+     * Administrador pendiente de confirmar con 2FA; {@code null} si no se está
+     * en ese paso.
+     */
     private Administrador adminPendiente2fa;
 
     /**
@@ -154,9 +164,9 @@ public class LoginController {
     }
 
     /**
-     * Abre el menú que corresponde al tipo de empleado autenticado.
-     * Convención: {@code vistas/menu_<tipo>.fxml}, con tipo = administrador,
-     * administrativo o veterinario.
+     * Abre el menú que corresponde al tipo de empleado autenticado. Convención:
+     * {@code vistas/menu_<tipo>.fxml}, con tipo = administrador, administrativo
+     * o veterinario.
      */
     private void abrirMenu(Empleado empleado) {
         String tipo = tipoDe(empleado);
@@ -179,7 +189,8 @@ public class LoginController {
     }
 
     /**
-     * El tipo de usuario se deduce de la clase de la entidad (no hay atributo rol).
+     * El tipo de usuario se deduce de la clase de la entidad (no hay atributo
+     * rol).
      */
     private String tipoDe(Empleado empleado) {
         if (empleado instanceof Administrador) {

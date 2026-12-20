@@ -24,7 +24,7 @@ public abstract class Empleado {
     @GeneratedValue(strategy=GenerationType.IDENTITY) 
     int id;
     String nombre;
-    String apellido;
+    String apellidos;
     String correo;
     String usuario;
     String contrasena;
@@ -32,10 +32,10 @@ public abstract class Empleado {
     String direccion;
     String fecha_nac;
 
-    public Empleado(int id, String nombre, String apellido, String correo, String usuario, String contrasena, String telefono, String direccion, String fecha_nac) {
+    public Empleado(int id, String nombre, String apellidos, String correo, String usuario, String contrasena, String telefono, String direccion, String fecha_nac) {
         this.id = id;
         this.nombre = nombre;
-        this.apellido = apellido;
+        this.apellidos = apellidos;
         this.correo = correo;
         this.usuario = usuario;
         this.contrasena = contrasena;
@@ -65,12 +65,12 @@ public abstract class Empleado {
         this.nombre = nombre;
     }
 
-    public String getApellido() {
-        return apellido;
+    public String getApellidos() {
+        return apellidos;
     }
 
-    public void setApellido(String apellido) {
-        this.apellido = apellido;
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
     }
 
     public String getCorreo() {
@@ -123,7 +123,7 @@ public abstract class Empleado {
 
     @Override
     public String toString() {
-        return "Empleado{" + "id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", correo=" + correo + ", usuario=" + usuario + ", contrasena=" + contrasena + ", telefono=" + telefono + ", direccion=" + direccion + ", fecha_nac=" + fecha_nac + '}';
+        return "Empleado{" + "id=" + id + ", nombre=" + nombre + ", apellidos=" + apellidos + ", correo=" + correo + ", usuario=" + usuario + ", contrasena=" + contrasena + ", telefono=" + telefono + ", direccion=" + direccion + ", fecha_nac=" + fecha_nac + '}';
     }
     
     
