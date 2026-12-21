@@ -23,17 +23,7 @@ public class RegistrarMascotaController {
     @FXML
     private TextField txtBuscar;
     @FXML
-    private TextField txtChip;
-    @FXML
-    private TextField txtDniDueno;
-    @FXML
-    private TextField txtNombre;
-    @FXML
-    private TextField txtRaza;
-    @FXML
-    private DatePicker dpFechaNacimiento;
-    @FXML
-    private TableView<?> tablaMascotas;
+    private TableView<Mascota> tablaMascotas;
     @FXML
     private TableColumn<Mascota, String> colChip;
     @FXML
@@ -43,7 +33,25 @@ public class RegistrarMascotaController {
     @FXML
     private TableColumn<Mascota, String> colDueno;
     @FXML
+    private TextField txtChip;
+    @FXML
+    private TextField txtDniDueno;
+    @FXML
+    private TextField txtNombre;
+    @FXML
     private ComboBox<Mascota> cbEspecie;
+    @FXML
+    private TextField txtRaza;
+    @FXML
+    private DatePicker dpFechaNacimiento;
+
+    @FXML
+    private void onBuscarChip(ActionEvent event) {
+    }
+
+    @FXML
+    private void onEspecie(ActionEvent event) {
+    }
 
     @FXML
     private void onAlta(ActionEvent event) {
@@ -55,14 +63,6 @@ public class RegistrarMascotaController {
 
     @FXML
     private void onBaja(ActionEvent event) {
-    }
-
-    @FXML
-    private void onFocusBuscar(ActionEvent event) {
-    }
-
-    @FXML
-    private void onFocusEspecie(ActionEvent event) {
     }
 
     @FXML
@@ -98,7 +98,41 @@ public class RegistrarMascotaController {
     }
 
     @FXML
+    private void btnIncidencia(ActionEvent event) {
+    }
+
+    @FXML
+    private void btnCerrarSesion(ActionEvent event) {
+    }
+
+    @FXML
+    private void btnIrAgenda(ActionEvent event) {
+    }
+
+    @FXML
+    private void btnIrCompras(ActionEvent event) {
+    }
+
+    @FXML
+    private void btnIrFacturas(ActionEvent event) {
+    }
+
+    @FXML
     private void onBuscar(KeyEvent event) {
     }
+
+    @FXML
+    private void btnAlta(ActionEvent event) {
+    }
+
+    @FXML
+    private void btnModificar(ActionEvent event) {
+    }
+
+    @FXML
+    private void btnBaja(ActionEvent event) {
+    }
+
+ 
     
 }

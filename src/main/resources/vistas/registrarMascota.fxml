@@ -16,12 +16,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="620.0" prefWidth="1000.0"
-            styleClass="root-pane"
-            stylesheets="@../css/estilos.css"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controladores.RegistrarMascotaController">
+<BorderPane prefHeight="620.0" prefWidth="1000.0" styleClass="root-pane" stylesheets="@../css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.RegistrarMascotaController">
 
     <top>
         <VBox>
@@ -29,28 +24,28 @@
                 <menus>
                     <Menu text="_Acciones">
                         <items>
-                            <MenuItem onAction="#onFocusBuscar" text="_Buscar por chip o DNI"/>
-                            <MenuItem onAction="#onFocusEspecie" text="_Especie"/>
-                            <MenuItem onAction="#onAlta" text="_Alta"/>
-                            <MenuItem onAction="#onModificar" text="_Modificar"/>
-                            <MenuItem onAction="#onBaja" text="_Baja"/>
-                            <MenuItem onAction="#onIncidencia" text="_Incidencia o sugerencia"/>
-                            <MenuItem onAction="#onCerrarSesion" text="_Cerrar sesión"/>
+                            <MenuItem onAction="#onBuscarChip" text="_Buscar por chip o DNI" />
+                            <MenuItem onAction="#onEspecie" text="_Especie" />
+                            <MenuItem onAction="#onAlta" text="_Alta" />
+                            <MenuItem onAction="#onModificar" text="_Modificar" />
+                            <MenuItem onAction="#onBaja" text="_Baja" />
+                            <MenuItem onAction="#onIncidencia" text="_Incidencia o sugerencia" />
+                            <MenuItem onAction="#onCerrarSesion" text="_Cerrar sesión" />
                         </items>
                     </Menu>
                     <Menu text="_Ir a">
                         <items>
-                            <MenuItem onAction="#onIrDuenos" text="Dueños"/>
-                            <MenuItem text="Mascotas"/>
-                            <MenuItem onAction="#onIrAgenda" text="Agenda y sala de espera"/>
-                            <MenuItem onAction="#onIrCompras" text="Compras"/>
-                            <MenuItem onAction="#onIrFacturas" text="Facturas y cobros"/>
+                            <MenuItem onAction="#onIrDuenos" text="Dueños" />
+                            <MenuItem text="Mascotas" />
+                            <MenuItem onAction="#onIrAgenda" text="Agenda y sala de espera" />
+                            <MenuItem onAction="#onIrCompras" text="Compras" />
+                            <MenuItem onAction="#onIrFacturas" text="Facturas y cobros" />
                         </items>
                     </Menu>
                     <Menu text="A_yuda">
                         <items>
-                            <MenuItem onAction="#onAyudaVentana" text="Ayuda de esta ventana (F1)"/>
-                            <MenuItem onAction="#onAcercaDe" text="Acerca de TOLOTOLOPET"/>
+                            <MenuItem onAction="#onAyudaVentana" text="Ayuda de esta ventana (F1)" />
+                            <MenuItem onAction="#onAcercaDe" text="Acerca de TOLOTOLOPET" />
                         </items>
                     </Menu>
                 </menus>
@@ -58,23 +53,23 @@
 
             <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="header-bar">
                 <padding>
-                    <Insets bottom="12.0" left="20.0" right="20.0" top="12.0"/>
+                    <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
                 </padding>
-                <Label text="Recepción" styleClass="header-title"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Button onAction="#onIncidencia" text="_Incidencia o sugerencia" styleClass="header-link"/>
-                <Button onAction="#onCerrarSesion" text="_Cerrar sesión" styleClass="header-link"/>
+                <Label styleClass="header-title" text="Recepción" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#btnIncidencia" styleClass="header-link" text="_Incidencia o sugerencia" />
+                <Button onAction="#btnCerrarSesion" styleClass="header-link" text="_Cerrar sesión" />
             </HBox>
 
             <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="tab-bar">
                 <padding>
-                    <Insets left="20.0" right="20.0"/>
+                    <Insets left="20.0" right="20.0" />
                 </padding>
-                <Button onAction="#onIrDuenos" text="Dueños" styleClass="tab-btn"/>
-                <Button text="Mascotas" styleClass="tab-btn-active"/>
-                <Button onAction="#onIrAgenda" text="Agenda y sala de espera" styleClass="tab-btn"/>
-                <Button onAction="#onIrCompras" text="Compras" styleClass="tab-btn"/>
-                <Button onAction="#onIrFacturas" text="Facturas y cobros" styleClass="tab-btn"/>
+                <Button onAction="#onIrDuenos" styleClass="tab-btn" text="Dueños" />
+                <Button styleClass="tab-btn-active" text="Mascotas" />
+                <Button onAction="#btnIrAgenda" styleClass="tab-btn" text="Agenda y sala de espera" />
+                <Button onAction="#btnIrCompras" styleClass="tab-btn" text="Compras" />
+                <Button onAction="#btnIrFacturas" styleClass="tab-btn" text="Facturas y cobros" />
             </HBox>
         </VBox>
     </top>
@@ -82,21 +77,20 @@
     <center>
         <VBox spacing="12.0">
             <padding>
-                <Insets bottom="20.0" left="20.0" right="15.0" top="15.0"/>
+                <Insets bottom="20.0" left="20.0" right="15.0" top="15.0" />
             </padding>
 
             <VBox spacing="5.0">
-                <Label labelFor="$txtBuscar" mnemonicParsing="true" text="_Buscar por chip o DNI" styleClass="label-buscar"/>
-                <TextField fx:id="txtBuscar" onKeyReleased="#onBuscar"
-                           prefHeight="36.0" promptText="Buscar por chip o DNI..."/>
+                <Label mnemonicParsing="true" styleClass="label-buscar" text="_Buscar por chip o DNI" />
+                <TextField fx:id="txtBuscar" onKeyReleased="#onBuscar" prefHeight="36.0" promptText="Buscar por chip o DNI..." />
             </VBox>
 
             <TableView fx:id="tablaMascotas" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colChip" prefWidth="140.0" text="Chip"/>
-                    <TableColumn fx:id="colNombre" prefWidth="160.0" text="Nombre"/>
-                    <TableColumn fx:id="colEspecie" prefWidth="140.0" text="Especie"/>
-                    <TableColumn fx:id="colDueno" prefWidth="200.0" text="Dueño"/>
+                    <TableColumn fx:id="colChip" prefWidth="140.0" text="Chip" />
+                    <TableColumn fx:id="colNombre" prefWidth="160.0" text="Nombre" />
+                    <TableColumn fx:id="colEspecie" prefWidth="140.0" text="Especie" />
+                    <TableColumn fx:id="colDueno" prefWidth="200.0" text="Dueño" />
                 </columns>
             </TableView>
         </VBox>
@@ -104,46 +98,46 @@
     <right>
         <VBox prefWidth="280.0" spacing="12.0" styleClass="form-panel">
             <padding>
-                <Insets bottom="20.0" left="20.0" right="20.0" top="15.0"/>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="15.0" />
             </padding>
 
             <VBox spacing="4.0">
-                <Label text="Chip"/>
-                <TextField fx:id="txtChip" prefHeight="34.0"/>
+                <Label text="Chip" />
+                <TextField fx:id="txtChip" prefHeight="34.0" />
             </VBox>
 
             <VBox spacing="4.0">
-                <Label text="DNI del dueño"/>
-                <TextField fx:id="txtDniDueno" prefHeight="34.0"/>
+                <Label text="DNI del dueño" />
+                <TextField fx:id="txtDniDueno" prefHeight="34.0" />
             </VBox>
 
             <VBox spacing="4.0">
-                <Label text="Nombre"/>
-                <TextField fx:id="txtNombre" prefHeight="34.0"/>
+                <Label text="Nombre" />
+                <TextField fx:id="txtNombre" prefHeight="34.0" />
             </VBox>
 
             <VBox spacing="4.0">
-                <Label text="Especie"/>
-                <ComboBox fx:id="cbEspecie" editable="true" maxWidth="1.7976931348623157E308" prefHeight="34.0"/>
+                <Label text="Especie" />
+                <ComboBox fx:id="cbEspecie" editable="true" maxWidth="1.7976931348623157E308" prefHeight="34.0" />
             </VBox>
 
             <VBox spacing="4.0">
-                <Label text="Raza"/>
-                <TextField fx:id="txtRaza" prefHeight="34.0"/>
+                <Label text="Raza" />
+                <TextField fx:id="txtRaza" prefHeight="34.0" />
             </VBox>
 
             <VBox spacing="4.0">
-                <Label text="Fecha de nacimiento"/>
-                <DatePicker fx:id="dpFechaNacimiento" maxWidth="1.7976931348623157E308" prefHeight="34.0"/>
+                <Label text="Fecha de nacimiento" />
+                <DatePicker fx:id="dpFechaNacimiento" maxWidth="1.7976931348623157E308" prefHeight="34.0" />
             </VBox>
 
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                 <padding>
-                    <Insets top="8.0"/>
+                    <Insets top="8.0" />
                 </padding>
-                <Button onAction="#onAlta" prefHeight="36.0" text="_Alta" styleClass="btn-primario"/>
-                <Button onAction="#onModificar" prefHeight="36.0" text="_Modificar" styleClass="btn-secundario"/>
-                <Button onAction="#onBaja" prefHeight="36.0" text="_Baja" styleClass="btn-secundario"/>
+                <Button onAction="#btnAlta" prefHeight="36.0" styleClass="btn-primario" text="_Alta" />
+                <Button onAction="#btnModificar" prefHeight="36.0" styleClass="btn-secundario" text="_Modificar" />
+                <Button onAction="#btnBaja" prefHeight="36.0" styleClass="btn-secundario" text="_Baja" />
             </HBox>
         </VBox>
     </right>
