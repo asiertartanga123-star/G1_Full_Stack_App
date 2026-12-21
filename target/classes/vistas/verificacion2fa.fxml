@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="fondo" stylesheets="@../css/login.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controladores.Verificacion2faController">
+   <top>
+      <MenuBar>
+         <Menu mnemonicParsing="true" text="_Archivo">
+            <MenuItem mnemonicParsing="true" text="_Verificar" onAction="#onVerificar" />
+            <MenuItem mnemonicParsing="true" text="_Cancelar" onAction="#onCancelar" />
+         </Menu>
+         <Menu mnemonicParsing="true" text="A_yuda">
+            <MenuItem mnemonicParsing="true" text="_Ayuda de esta ventana" onAction="#onAyuda" accelerator="F1" />
+            <MenuItem mnemonicParsing="true" text="A_cerca de" onAction="#onAcercaDe" />
+         </Menu>
+      </MenuBar>
+   </top>
+   <center>
+   <VBox spacing="8.0" prefWidth="360.0">
+   <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0" /></padding>
+
+   <Label fx:id="lblCodigo" mnemonicParsing="true" text="Có_digo de 6 cifras" />
+   <TextField fx:id="txtCodigo">
+      <tooltip><Tooltip text="Código de tu aplicación de autenticación (Alt+D)" /></tooltip>
+   </TextField>
+   <Label fx:id="lblError" styleClass="error" wrapText="true" />
+
+   <Button defaultButton="true" maxWidth="Infinity" mnemonicParsing="true"
+           onAction="#onVerificar" styleClass="boton-principal" text="_Verificar">
+      <tooltip><Tooltip text="Comprobar el código (Alt+V o Intro)" /></tooltip>
+   </Button>
+   <Button cancelButton="true" maxWidth="Infinity" mnemonicParsing="true"
+           onAction="#onCancelar" styleClass="boton-secundario" text="Ca_ncelar">
+      <tooltip><Tooltip text="Volver al inicio de sesión (Alt+N o Esc)" /></tooltip>
+   </Button>
+</VBox>
+   </center>
+</BorderPane>
