@@ -21,7 +21,7 @@ import java.time.LocalTime;
  */
 @Entity
 @Table(name="cita")
-class Cita {
+public class Cita {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="id_cita")

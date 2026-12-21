@@ -20,7 +20,7 @@ import java.util.List;
  */
 @Entity
 @Table(name="mascota")
-class Mascota {
+public class Mascota {
     @Id
     private String chip;
     private String nombre;

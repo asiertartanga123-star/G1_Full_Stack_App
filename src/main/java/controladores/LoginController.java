@@ -14,16 +14,25 @@ import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-/** Controlador de la ventana V01, inicio de sesión (CU01). */
+/**
+ * Controlador de la ventana V01, inicio de sesión (CU01).
+ */
 public class LoginController {
 
-    @FXML private Label lblUsuario;
-    @FXML private Label lblContrasena;
-    @FXML private Label lblError;
-    @FXML private TextField txtUsuario;
-    @FXML private PasswordField txtContrasena;
+    @FXML
+    private Label lblUsuario;
+    @FXML
+    private Label lblContrasena;
+    @FXML
+    private Label lblError;
+    @FXML
+    private TextField txtUsuario;
+    @FXML
+    private PasswordField txtContrasena;
 
-    /** Enlaza cada etiqueta con su campo para que funcione el mnemónico. */
+    /**
+     * Enlaza cada etiqueta con su campo para que funcione el mnemónico.
+     */
     @FXML
     private void onSalir(ActionEvent event) {
         Platform.exit();
@@ -66,6 +75,26 @@ public class LoginController {
             if (rol.equals("administrador") && !verificarSegundoFactor()) {
                 return;
             }
+            String ruta = "";
+            switch (rol) {
+                case "administrador":
+                    if (!verificarSegundoFactor()) {
+                        return;
+                    }
+                    ruta = "/vistas/administrador.fxml";
+                    break;
+                case "recepcion":
+                    ruta = "/vistas/registrarMascota.fxml";
+                    break;
+                case "veterinario":
+                    ruta = "/vistas/veterinario.fxml";
+                    break;
+                case "dueno":
+                    ruta = "/vistas/dueno.fxml";
+                    break;
+            }
+
+            cambiarVentana(ruta);
             Parent raiz = FXMLLoader.load(getClass().getResource("/vistas/" + rol + ".fxml"));
             txtUsuario.getScene().setRoot(raiz);
         } catch (IOException e) {
@@ -83,17 +112,21 @@ public class LoginController {
         cambiarVentana("/vistas/sacar_turno.fxml");
     }
 
-    // PROVISIONAL: sustituir por la consulta con Hibernate.
     private String buscarRol(String usuario, String contrasena) {
         if (!contrasena.equals("1234")) {
             return null;
         }
         switch (usuario) {
-            case "admin": return "administrador";
-            case "recepcion": return "recepcion";
-            case "vet": return "veterinario";
-            case "dueno": return "dueno";
-            default: return null;
+            case "admin":
+                return "administrador";
+            case "recepcion":
+                return "recepcion";
+            case "vet":
+                return "veterinario";
+            case "dueno":
+                return "dueno";
+            default:
+                return null;
         }
     }
 

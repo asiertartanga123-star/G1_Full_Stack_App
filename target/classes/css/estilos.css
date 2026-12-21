@@ -1,0 +1,99 @@
+/* Variables globales de color y fuente en JavaFX */
+.root {
+    -color-fondo: #fdf9ee;
+    -color-panel: #fefcf3;
+    -color-borde: #e0dccb;
+    -color-primario: #164863;  
+    -color-acento: #0e6b63;    
+    -color-acento-hover: #0b5650;
+    -color-texto: #1e293b;
+    -color-blanco: #ffffff;
+    -fx-background-color: -color-fondo;
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-texto;
+}
+
+/* Cabecera azul */
+.header-bar {
+    -fx-background-color: -color-primario;
+}
+
+.header-title {
+    -fx-text-fill: -color-blanco;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.header-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-blanco;
+    -fx-cursor: hand;
+}
+
+.header-link:hover {
+    -fx-underline: true;
+}
+
+/* Pestañas */
+.tab-bar {
+    -fx-background-color: -color-fondo;
+    -fx-border-color: -color-borde;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab-btn {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.tab-btn:hover {
+    -fx-text-fill: -color-acento;
+}
+
+.tab-btn-active {
+    -fx-background-color: transparent;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-acento;
+    -fx-border-color: -color-acento;
+    -fx-border-width: 0 0 3 0;
+}
+
+/* Panel derecho del formulario */
+.form-panel {
+    -fx-background-color: -color-panel;
+    -fx-border-color: -color-borde;
+    -fx-border-width: 0 0 0 1;
+}
+
+/* Usabilidad: que se note qué campo tiene el foco */
+.text-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: -color-acento;
+    -fx-border-radius: 3;
+}
+
+/* Botones Alta, Modificar y Baja */
+.btn-primario {
+    -fx-background-color: -color-acento;
+    -fx-text-fill: -color-blanco;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.btn-primario:hover {
+    -fx-background-color: -color-acento-hover;
+}
+
+.btn-secundario {
+    -fx-background-color: -color-blanco;
+    -fx-text-fill: -color-acento;
+    -fx-border-color: -color-acento;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.btn-secundario:hover {
+    -fx-background-color: #eef6f5;
+}

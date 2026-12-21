@@ -3,6 +3,7 @@ module com.mycompany.tolotolopet {
     requires javafx.fxml;
     requires jakarta.persistence;
     requires org.hibernate.orm.core;
+    requires java.naming;   
     requires java.sql;
 
     opens com.mycompany.tolotolopet to javafx.fxml;

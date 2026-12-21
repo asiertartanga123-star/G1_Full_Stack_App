@@ -20,7 +20,7 @@ import java.util.List;
  */
 @Entity
 @Table(name="producto")       
-class Producto {
+public class Producto {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     @Column(name="id_producto")
