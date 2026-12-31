@@ -6,12 +6,15 @@ package controladores;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.BorderPane;
 import modelo.Mascota;
 
 /**
@@ -20,30 +23,6 @@ import modelo.Mascota;
  */
 public class RegistrarMascotaController {
 
-    @FXML
-    private TextField txtBuscar;
-    @FXML
-    private TableView<Mascota> tablaMascotas;
-    @FXML
-    private TableColumn<Mascota, String> colChip;
-    @FXML
-    private TableColumn<Mascota, String> colNombre;
-    @FXML
-    private TableColumn<Mascota, String> colEspecie;
-    @FXML
-    private TableColumn<Mascota, String> colDueno;
-    @FXML
-    private TextField txtChip;
-    @FXML
-    private TextField txtDniDueno;
-    @FXML
-    private TextField txtNombre;
-    @FXML
-    private ComboBox<Mascota> cbEspecie;
-    @FXML
-    private TextField txtRaza;
-    @FXML
-    private DatePicker dpFechaNacimiento;
 
     @FXML
     private void onBuscarChip(ActionEvent event) {
@@ -117,22 +96,6 @@ public class RegistrarMascotaController {
     private void btnIrFacturas(ActionEvent event) {
     }
 
-    @FXML
-    private void onBuscar(KeyEvent event) {
-    }
-
-    @FXML
-    private void btnAlta(ActionEvent event) {
-    }
-
-    @FXML
-    private void btnModificar(ActionEvent event) {
-    }
-
-    @FXML
-    private void btnBaja(ActionEvent event) {
-    }
-
  
-    
+
 }

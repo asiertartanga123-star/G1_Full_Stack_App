@@ -8,10 +8,12 @@ com\mycompany\tolotolopet\Launcher.class
 Dao\MascotaDao.class
 module-info.class
 modelo\AuthException.class
+controladores\RecepcionistaController.class
 controladores\RegistrarMascotaController.class
 modelo\AuthService.class
 modelo\AuthException$Motivo.class
 modelo\Empleado.class
+controladores\AgendaYSalaDeEsperaController.class
 controladores\Verificacion2faController.class
 com\mycompany\tolotolopet\App.class
 modelo\Administrador.class

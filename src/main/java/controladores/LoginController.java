@@ -72,9 +72,6 @@ public class LoginController {
         }
 
         try {
-            if (rol.equals("administrador") && !verificarSegundoFactor()) {
-                return;
-            }
             String ruta = "";
             switch (rol) {
                 case "administrador":
@@ -84,7 +81,7 @@ public class LoginController {
                     ruta = "/vistas/administrador.fxml";
                     break;
                 case "recepcion":
-                    ruta = "/vistas/registrarMascota.fxml";
+                    ruta = "/vistas/recepcionista.fxml";
                     break;
                 case "veterinario":
                     ruta = "/vistas/veterinario.fxml";
@@ -93,12 +90,10 @@ public class LoginController {
                     ruta = "/vistas/dueno.fxml";
                     break;
             }
-
             cambiarVentana(ruta);
-            Parent raiz = FXMLLoader.load(getClass().getResource("/vistas/" + rol + ".fxml"));
-            txtUsuario.getScene().setRoot(raiz);
         } catch (IOException e) {
             lblError.setText("No se ha podido abrir la ventana.");
+            e.printStackTrace();
         }
     }
 

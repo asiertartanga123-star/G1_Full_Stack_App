@@ -17,62 +17,6 @@
 
 <BorderPane prefHeight="620.0" prefWidth="1000.0" styleClass="root-pane" stylesheets="@../css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.AgendaYSalaDeEsperaController">
 
-    <top>
-        <VBox>
-            <MenuBar styleClass="menu-bar-custom">
-                <menus>
-                    <Menu text="_Acciones">
-                        <items>
-                            <MenuItem onAction="#onBuscarChip" text="_Buscar por chip o DNI" />
-                            <MenuItem onAction="#onEspecie" text="_Especie" />
-                            <MenuItem onAction="#onAlta" text="_Alta" />
-                            <MenuItem onAction="#onModificar" text="_Modificar" />
-                            <MenuItem onAction="#onBaja" text="_Baja" />
-                            <MenuItem onAction="#onIncidencia" text="_Incidencia o sugerencia" />
-                            <MenuItem onAction="#onCerrarSesion" text="_Cerrar sesión" />
-                        </items>
-                    </Menu>
-                    <Menu text="_Ir a">
-                        <items>
-                            <MenuItem onAction="#onIrDuenos" text="Dueños" />
-                            <MenuItem text="Mascotas" />
-                            <MenuItem onAction="#onIrAgenda" text="Agenda y sala de espera" />
-                            <MenuItem onAction="#onIrCompras" text="Compras" />
-                            <MenuItem onAction="#onIrFacturas" text="Facturas y cobros" />
-                        </items>
-                    </Menu>
-                    <Menu text="A_yuda">
-                        <items>
-                            <MenuItem onAction="#onAyudaVentana" text="Ayuda de esta ventana (F1)" />
-                            <MenuItem onAction="#onAcercaDe" text="Acerca de TOLOTOLOPET" />
-                        </items>
-                    </Menu>
-                </menus>
-            </MenuBar>
-
-            <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="header-bar">
-                <padding>
-                    <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
-                </padding>
-                <Label styleClass="header-title" text="Recepción" />
-                <Region HBox.hgrow="ALWAYS" />
-                <Button onAction="#btnIncidencia" styleClass="header-link" text="_Incidencia o sugerencia" />
-                <Button onAction="#btnCerrarSesion" styleClass="header-link" text="_Cerrar sesión" />
-            </HBox>
-
-            <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="tab-bar">
-                <padding>
-                    <Insets left="20.0" right="20.0" />
-                </padding>
-                <Button onAction="#onIrDuenos" styleClass="tab-btn" text="Dueños" />
-                <Button styleClass="tab-btn-active" text="Mascotas" />
-                <Button onAction="#btnIrAgenda" styleClass="tab-btn" text="Agenda y sala de espera" />
-                <Button onAction="#btnIrCompras" styleClass="tab-btn" text="Compras" />
-                <Button onAction="#btnIrFacturas" styleClass="tab-btn" text="Facturas y cobros" />
-            </HBox>
-        </VBox>
-    </top>
-
     <center>
         <VBox spacing="12.0">
             <padding>

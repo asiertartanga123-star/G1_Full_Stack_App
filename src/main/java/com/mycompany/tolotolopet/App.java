@@ -8,6 +8,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class App extends Application {
@@ -27,9 +28,14 @@ public class App extends Application {
         }
         Parent raiz = new FXMLLoader(vista).load();
         stage.setScene(new Scene(raiz, 900, 700));
-        stage.setTitle("TOLOTOLOPET - Inicio de sesión");
+        stage.setTitle("TOLOTOLOPET");
+        URL logoUrl = App.class.getResource("/img/LogoToloToloPet.png");
+        if (logoUrl != null) {
+            stage.getIcons().add(new Image(logoUrl.toExternalForm()));
+        }
         stage.show();
     }
+ 
 
     @Override
     public void stop() {

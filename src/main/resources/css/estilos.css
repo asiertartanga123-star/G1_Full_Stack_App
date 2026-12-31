@@ -1,99 +1,141 @@
-/* Variables globales de color y fuente en JavaFX */
+/**
+ * Hoja de estilos principal de TOLOTOLOPET (JavaFX CSS).
+ * Define los colores, fuentes, pestañas, formularios y botones de la interfaz.
+ *
+ * @author eneko
+ */
+
+/**
+ * Estilo base para la raíz de todas las escenas.
+ * Establece el color de fondo crema, la tipografía y el tamaño de fuente por defecto.
+ */
 .root {
-    -color-fondo: #fdf9ee;
-    -color-panel: #fefcf3;
-    -color-borde: #e0dccb;
-    -color-primario: #164863;  
-    -color-acento: #0e6b63;    
-    -color-acento-hover: #0b5650;
-    -color-texto: #1e293b;
-    -color-blanco: #ffffff;
-    -fx-background-color: -color-fondo;
+    -fx-background-color: #fdf9ee;
     -fx-font-family: "System";
     -fx-font-size: 13px;
-    -fx-text-fill: -color-texto;
 }
 
-/* Cabecera azul */
+/**
+ * Barra superior (cabecera) con el fondo azul corporativo.
+ */
 .header-bar {
-    -fx-background-color: -color-primario;
+    -fx-background-color: #164863;
 }
 
+/**
+ * Título principal mostrado en la cabecera (ej. "Recepción").
+ */
 .header-title {
-    -fx-text-fill: -color-blanco;
+    -fx-text-fill: white;
     -fx-font-size: 20px;
     -fx-font-weight: bold;
 }
 
+/**
+ * Enlaces/botones transparentes situados en la parte derecha de la cabecera.
+ */
 .header-link {
     -fx-background-color: transparent;
-    -fx-text-fill: -color-blanco;
+    -fx-text-fill: white;
     -fx-cursor: hand;
 }
 
+/**
+ * Efecto al pasar el ratón por encima de los enlaces de la cabecera.
+ */
 .header-link:hover {
     -fx-underline: true;
 }
 
-/* Pestañas */
+/**
+ * Contenedor horizontal de las pestañas de navegación.
+ * Incluye una línea inferior sutil para separarlo del contenido.
+ */
 .tab-bar {
-    -fx-background-color: -color-fondo;
-    -fx-border-color: -color-borde;
+    -fx-background-color: #fdf9ee;
+    -fx-border-color: #e0dccb;
     -fx-border-width: 0 0 1 0;
 }
 
+/**
+ * Estilo por defecto de una pestaña inactiva.
+ */
 .tab-btn {
     -fx-background-color: transparent;
     -fx-cursor: hand;
 }
 
+/**
+ * Cambio de color del texto al pasar el ratón por una pestaña.
+ */
 .tab-btn:hover {
-    -fx-text-fill: -color-acento;
+    -fx-text-fill: #0e6b63;
 }
 
+/**
+ * Estilo de la pestaña activa o seleccionada.
+ * Destaca con texto verde en negrita y una línea inferior de 3px.
+ */
 .tab-btn-active {
     -fx-background-color: transparent;
+    -fx-text-fill: #0e6b63;
     -fx-font-weight: bold;
-    -fx-text-fill: -color-acento;
-    -fx-border-color: -color-acento;
+    -fx-border-color: #0e6b63;
     -fx-border-width: 0 0 3 0;
 }
 
-/* Panel derecho del formulario */
+/**
+ * Panel lateral derecho donde se alojan los campos del formulario.
+ * Incluye una línea divisoria a la izquierda.
+ */
 .form-panel {
-    -fx-background-color: -color-panel;
-    -fx-border-color: -color-borde;
+    -fx-background-color: #fefcf3;
+    -fx-border-color: #e0dccb;
     -fx-border-width: 0 0 0 1;
 }
 
-/* Usabilidad: que se note qué campo tiene el foco */
+/**
+ * Resalta con borde verde el campo del formulario que tiene el foco activo.
+ */
 .text-field:focused, .combo-box:focused, .date-picker:focused {
-    -fx-border-color: -color-acento;
-    -fx-border-radius: 3;
+    -fx-border-color: #0e6b63;
 }
 
-/* Botones Alta, Modificar y Baja */
+/**
+ * Botón de acción principal (ej. Alta, Asignar).
+ * Fondo verde sólido con texto blanco y esquinas redondeadas.
+ */
 .btn-primario {
-    -fx-background-color: -color-acento;
-    -fx-text-fill: -color-blanco;
+    -fx-background-color: #0e6b63;
+    -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-background-radius: 5;
     -fx-cursor: hand;
 }
 
+/**
+ * Oscurece ligeramente el botón principal al pasar el ratón.
+ */
 .btn-primario:hover {
-    -fx-background-color: -color-acento-hover;
+    -fx-background-color: #0b5650;
 }
 
+/**
+ * Botón de acción secundaria (ej. Modificar, Baja).
+ * Fondo blanco con borde y texto en verde.
+ */
 .btn-secundario {
-    -fx-background-color: -color-blanco;
-    -fx-text-fill: -color-acento;
-    -fx-border-color: -color-acento;
+    -fx-background-color: white;
+    -fx-text-fill: #0e6b63;
+    -fx-border-color: #0e6b63;
     -fx-border-radius: 5;
     -fx-background-radius: 5;
     -fx-cursor: hand;
 }
 
+/**
+ * Fondo verde muy claro al pasar el ratón por un botón secundario.
+ */
 .btn-secundario:hover {
     -fx-background-color: #eef6f5;
 }
