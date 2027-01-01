@@ -8,6 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 
 /**
@@ -18,8 +19,13 @@ public class RecepcionistaController {
 
     @FXML
     private BorderPane panelPrincipal;
-
     @FXML
+    private Button btnTabDuenos;
+    @FXML
+    private Button btnTabMascotas;
+    @FXML
+    private Button btnTabAgenda;
+
     public void initialize() {
         cargarVista("/vistas/registrarMascota.fxml");
     }
@@ -94,17 +100,16 @@ public class RecepcionistaController {
     @FXML
     private void btnCerrarSesion(ActionEvent event) {
     }
-
+    
     @FXML
-    private void btnIrAgenda(ActionEvent event) {
-    }
-
-    @FXML
-    private void btnIrCompras(ActionEvent event) {
+    private void btnIrCompras(ActionEvent event){
+        
     }
 
     @FXML
     private void btnIrFacturas(ActionEvent event) {
+     cargarVista("/vistas/gestionCobrosFacturas.fxml");
+
     }
 
     private void cargarVista(String ruta) {

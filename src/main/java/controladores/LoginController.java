@@ -73,24 +73,29 @@ public class LoginController {
 
         try {
             String ruta = "";
+            String titulo = "TOLOTOLOPET";
             switch (rol) {
                 case "administrador":
                     if (!verificarSegundoFactor()) {
                         return;
                     }
                     ruta = "/vistas/administrador.fxml";
+                    titulo = "TOLOTOLOPET - Administrador";
                     break;
                 case "recepcion":
                     ruta = "/vistas/recepcionista.fxml";
+                    titulo = "TOLOTOLOPET - Recepción";
                     break;
                 case "veterinario":
                     ruta = "/vistas/veterinario.fxml";
+                    titulo = "TOLOTOLOPET - Veterinario";
                     break;
                 case "dueno":
                     ruta = "/vistas/dueno.fxml";
+                    titulo = "TOLOTOLOPET - Dueño";
                     break;
             }
-            cambiarVentana(ruta);
+            abrirNuevaVentana(ruta, titulo);
         } catch (IOException e) {
             lblError.setText("No se ha podido abrir la ventana.");
             e.printStackTrace();
@@ -99,12 +104,12 @@ public class LoginController {
 
     @FXML
     private void onRegistrarme(ActionEvent event) {
-        cambiarVentana("/vistas/registro.fxml");
+        abrirNuevaVentana("/vistas/registro.fxml", "TOLOTOLOPET - Registro");
     }
 
     @FXML
     private void onSacarTurno(ActionEvent event) {
-        cambiarVentana("/vistas/sacar_turno.fxml");
+        abrirNuevaVentana("/vistas/sacar_turno.fxml", "TOLOTOLOPET - Sacar turno");
     }
 
     private String buscarRol(String usuario, String contrasena) {
@@ -140,12 +145,20 @@ public class LoginController {
         return controlador.isVerificado();
     }
 
-    private void cambiarVentana(String ruta) {
-        try {
-            Parent raiz = FXMLLoader.load(getClass().getResource(ruta));
-            txtUsuario.getScene().setRoot(raiz);
-        } catch (IOException e) {
-            lblError.setText("No se ha podido abrir la ventana.");
-        }
+private void abrirNuevaVentana(String ruta, String titulo) {
+    try {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(ruta));
+        Parent raiz = loader.load();
+
+        Stage nuevaVentana = new Stage();
+        nuevaVentana.setTitle(titulo);
+        nuevaVentana.setScene(new Scene(raiz));
+        
+        nuevaVentana.show();
+
+    } catch (IOException e) {
+        lblError.setText("No se ha podido abrir la ventana.");
+        e.printStackTrace();
     }
+}
 }

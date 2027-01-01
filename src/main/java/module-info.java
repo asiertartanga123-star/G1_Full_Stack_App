@@ -5,6 +5,7 @@ module com.mycompany.tolotolopet {
     requires org.hibernate.orm.core;
     requires java.naming;   
     requires java.sql;
+    requires java.base;
 
     opens com.mycompany.tolotolopet to javafx.fxml;
     opens controladores to javafx.fxml;

@@ -6,39 +6,31 @@ package controladores;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.layout.BorderPane;
 
 /**
  *
  * @author eneko
  */
-public class AgendaYSalaDeEsperaController {
+public class VeterinarioController {
 
     @FXML
-    private TableView<?> tablaMascotas;
+    private BorderPane panelPrincipal;
     @FXML
-    private TableColumn<?, ?> colHora;
+    private Button btnTabAgenda;
     @FXML
-    private TableColumn<?, ?> colMascota;
+    private Button btnTabHistorialClinico;
     @FXML
-    private TableColumn<?, ?> colVeterinario;
+    private Button btnTabDiagnostico;
+    
     @FXML
-    private TableColumn<?, ?> colEstado;
-    @FXML
-    private TextField txtChip;
-    @FXML
-    private TextField txtServicio;
-    @FXML
-    private TextField txtVeterinario;
-    @FXML
-    private DatePicker onFecha;
-    @FXML
-    private TextField txtHora;
-    @FXML
-    private TextField txtMotivo;
+    public void initialize(){
+        cargarVista("/vistas/Agenda.fxml");
+       
+    }
 
     @FXML
     private void onBuscarChip(ActionEvent event) {
@@ -73,7 +65,12 @@ public class AgendaYSalaDeEsperaController {
     }
 
     @FXML
+    private void btnIrMascota(ActionEvent event) {
+    }
+
+    @FXML
     private void onIrAgenda(ActionEvent event) {
+        cargarVista("/vistas/Agenda.fxml");
     }
 
     @FXML
@@ -101,23 +98,21 @@ public class AgendaYSalaDeEsperaController {
     }
 
     @FXML
-    private void btnIrAgenda(ActionEvent event) {
+    private void btnIrHistorial(ActionEvent event) {
+        cargarVista("/vistas/HistorialClinico.fxml");
     }
 
     @FXML
-    private void btnIrCompras(ActionEvent event) {
-    }
-
-    @FXML
-    private void btnIrFacturas(ActionEvent event) {
-    }
-
-    @FXML
-    private void btnAlta(ActionEvent event) {
-    }
-
-    @FXML
-    private void btnModificar(ActionEvent event) {
+    private void btnIrDiagnostico(ActionEvent event) {
+        cargarVista("/vistas/RegistrarDiagnosticoTratamiento.fxml");
     }
     
+        private void cargarVista(String ruta) {
+        try {
+            Parent vista = FXMLLoader.load(getClass().getResource(ruta));
+            panelPrincipal.setCenter(vista);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }   
 }

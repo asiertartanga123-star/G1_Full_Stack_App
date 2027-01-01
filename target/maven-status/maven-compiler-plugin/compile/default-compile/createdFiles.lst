@@ -1,10 +1,13 @@
 controladores\LoginController.class
 modelo\Servicio.class
 controladores\Ayuda.class
+controladores\RegistrarCobtrosFacturasController.class
 modelo\Cita.class
+controladores\RegistrarDiagnosticoTratamientoController.class
 modelo\Administrativo.class
 modelo\Dueño.class
 com\mycompany\tolotolopet\Launcher.class
+controladores\AgendaController.class
 Dao\MascotaDao.class
 module-info.class
 modelo\AuthException.class
@@ -13,10 +16,11 @@ controladores\RegistrarMascotaController.class
 modelo\AuthService.class
 modelo\AuthException$Motivo.class
 modelo\Empleado.class
-controladores\AgendaYSalaDeEsperaController.class
 controladores\Verificacion2faController.class
 com\mycompany\tolotolopet\App.class
 modelo\Administrador.class
 modelo\Mascota.class
 modelo\Producto.class
 modelo\Veterinario.class
+controladores\VeterinarioController.class
+controladores\HistorialClinicoController.class
